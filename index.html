@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Materiais para Velas Artesanais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 6px;
+            margin-bottom: 30px;
+            gap: 6px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .level-content {
+            display: none;
+        }
+
+        .level-content.active {
+            display: block;
+        }
+
+        .level-intro {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .level-intro h3 {
+            color: #b71c1c;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .level-intro p {
+            color: #424242;
+            font-weight: 500;
+        }
+
+        .checklist-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .checklist-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .checklist-item.checked {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-color: #28a745;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .custom-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .custom-checkbox.checked {
+            background: #28a745;
+            border-color: #28a745;
+        }
+
+        .custom-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .item-content h4 {
+            font-size: 1.2rem;
+            color: #2d3436;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .item-content p {
+            color: #636e72;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .alternative {
+            background: #f1f3f4;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 3px solid #1976d2;
+        }
+
+        .alternative strong {
+            color: #1565c0;
+            font-weight: 700;
+        }
+
+        .alternative {
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .summary h3 {
+            color: #0d47a1;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .summary ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .summary li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            color: #1a237e;
+            font-weight: 500;
+        }
+
+        .summary li::before {
+            content: '•';
+            color: #1976d2;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .summary li strong {
+            color: #0d47a1;
+            font-weight: 700;
+        }
+
+        .summary p {
+            color: #1a237e;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .checkbox-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lista de Materiais para Velas Artesanais</h1>
+            <p>Organize seus materiais por nível de experiência</p>
+        </div>
+        
+        <div class="content">
+            <div class="tabs">
+                <button class="tab active" onclick="showLevel('iniciante')">Iniciante</button>
+                <button class="tab" onclick="showLevel('intermediario')">Intermediário</button>
+                <button class="tab" onclick="showLevel('avancado')">Avançado</button>
+            </div>
+
+            <div id="iniciante" class="level-content active">
+                <div class="level-intro">
+                    <h3>Nível Iniciante</h3>
+                    <p>Este nível é para quem está começando a aprender a fazer velas artesanais e deseja um processo simples, com materiais fáceis de encontrar e usar.</p>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-iniciante"></div>
+                </div>
+                <div class="progress-text" id="progress-text-iniciante">0% concluído</div>
+
+                <div class="checklist-item" data-level="iniciante">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Cera de Parafina ou Cera de Soja</h4>
+                            <p>Opções mais fáceis de trabalhar. A cera de soja é mais natural, e a de parafina é muito usada por iniciantes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="iniciante">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Pavios de Algodão</h4>
+                            <p>Pavios simples e fáceis de usar, já com suporte de metal na base.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="iniciante">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Termômetro de cozinha</h4>
+                            <p>Para medir a temperatura da cera durante o derretimento.</p>
+                            <div class="alternative">
+                                <strong>Dispensável no início:</strong> Se não puder investir, você pode testar a temperatura da cera pingando um pouco no dorso da mão (com cuidado) ou observando sua fluidez.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="iniciante">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Panelas de banho-maria</h4>
+                            <p>Para derreter a cera de forma segura, sem queimá-la.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="iniciante">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Recipientes de vidro ou latas</h4>
+                            <p>Potes simples, como copos ou frascos, para servir de recipiente.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="iniciante">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Colher de Pau ou Espátula</h4>
+                            <p>Para misturar a cera e os ingredientes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="iniciante">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Essência ou Óleos Essencial</h4>
+                            <p>Aromas prontos, fáceis de encontrar, perfeitos para quem está começando. A essência é uma opção mais econômica comparada ao óleo essencial.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="iniciante">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Corantes líquidos ou em blocos</h4>
+                            <p>Simples e fáceis de usar para dar cor à cera.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="iniciante">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Suporte para pavio</h4>
+                            <p>Palitos de madeira ou ferramentas simples para manter o pavio no centro do recipiente.</p>
+                            <div class="alternative">
+                                <strong>Alternativa caseira:</strong> Palitos de picolé ou prendedores de roupa podem segurar o pavio no lugar sem necessidade de ferramentas específicas.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="intermediario" class="level-content">
+                <div class="level-intro">
+                    <h3>Nível Intermediário</h3>
+                    <p>Neste nível, você já tem uma compreensão básica da produção de velas e está pronto para experimentar novas técnicas e ingredientes.</p>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-intermediario"></div>
+                </div>
+                <div class="progress-text" id="progress-text-intermediario">0% concluído</div>
+
+                <div class="checklist-item" data-level="intermediario">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Cera de Soja, Cera de Abelha ou Mistura de Ceras Naturais</h4>
+                            <p>Experimente diferentes tipos de cera para melhorar a qualidade das velas e personalizar a queima.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="intermediario">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Pavios de Madeira e Algodão</h4>
+                            <p>Pavios de madeira criam uma experiência mais refinada com um som suave de crepitar ao queimar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="intermediario">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Fragrâncias Naturais ou Óleos Essenciais</h4>
+                            <p>Comece a usar óleos essenciais como lavanda, eucalipto ou sândalo para dar um toque mais natural e terapêutico às velas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="intermediario">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Corantes Naturais em Pó ou Blocos</h4>
+                            <p>Corantes mais sofisticados, naturais, extraídos de plantas ou minerais, para dar um toque artesanal às velas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="intermediario">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Balança de Cozinha</h4>
+                            <p>Para medir com precisão a quantidade de cera, fragrâncias e outros ingredientes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="intermediario">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Termômetro para Velas</h4>
+                            <p>Específico para controle da temperatura das ceras, fragrâncias e corantes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="intermediario">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Moldes em Silicone ou Alumínio</h4>
+                            <p>Permitem criar velas com formas diferentes, como flores, estrelas, etc.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="intermediario">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Acessórios de Decoração</h4>
+                            <p>Flores secas, glitter, conchas ou folhas para adicionar detalhes e personalizar as velas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="intermediario">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Panelas de banho-maria especializadas</h4>
+                            <p>Panelas de derretimento dedicadas para cera, com bicos para despejo mais fácil.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="intermediario">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Varas de mistura de aço inoxidável</h4>
+                            <p>Para misturar ingredientes sem interferir no resultado final.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="avancado" class="level-content">
+                <div class="level-intro">
+                    <h3>Nível Avançado</h3>
+                    <p>No nível avançado, você está criando velas de alta qualidade, talvez até para venda, com técnicas mais sofisticadas e um controle detalhado dos materiais.</p>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-avancado"></div>
+                </div>
+                <div class="progress-text" id="progress-text-avancado">0% concluído</div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Cera de Coco, Cera de Soja Premium ou Ceras Misturadas Artesanais</h4>
+                            <p>Ceras premium, de maior qualidade, como cera de coco, que garantem uma queima mais suave e de longa duração.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Pavios Personalizados</h4>
+                            <p>Crie seus próprios pavios ou utilize diferentes tipos de pavios para velas de tamanhos variados, como pavios de linho ou com algodão ecológico.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Óleos Essenciais de Alta Qualidade</h4>
+                            <p>Aromas mais refinados, como olíbano, vetiver, e outros óleos essenciais raros ou de alta qualidade, para criar blends exclusivos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Corantes Naturais de Alta Qualidade</h4>
+                            <p>Pigmentos e corantes naturais mais sofisticados, como mica ou argilas coloridas, para obter cores mais vibrantes e seguras.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Termômetro Digital de Precisão</h4>
+                            <p>Um termômetro digital preciso para garantir o controle exato da temperatura durante todo o processo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Moldes Personalizados em Metal ou Silicone</h4>
+                            <p>Criação de moldes exclusivos ou personalizados, para velas com designs únicos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Equipamento para Criação de Blends de Fragrâncias</h4>
+                            <p>Ferramentas para criar suas próprias misturas de fragrâncias, com pipetas, frascos medidores e recipientes para blends.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Cores e Texturas em Camadas</h4>
+                            <p>Técnicas avançadas para criar velas com camadas de cores e texturas diferentes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Ferramentas para Finalização Profissional</h4>
+                            <p>Equipamentos para polimento da cera e para cortar pavios de maneira precisa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Máquina de Embalagem e Etiquetas Personalizadas</h4>
+                            <p>Ferramentas para embalar suas velas de forma profissional, além de criar rótulos personalizados.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Técnicas de Estamparia e Personalização</h4>
+                            <p>Use técnicas de estamparia, aplicação de logotipos e personalizações detalhadas nas velas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" data-level="avancado">
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox" onclick="toggleCheck(this)"></div>
+                        <div class="item-content">
+                            <h4>Kits de Teste de Queima</h4>
+                            <p>Ferramentas para avaliar a queima das velas, garantindo uniformidade, duração e qualidade premium.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary">
+                <h3>Resumo dos Níveis</h3>
+                <ul>
+                    <li><strong>Iniciante:</strong> Simplicidade, com cera de parafina ou soja, pavios básicos, recipientes fáceis de encontrar, e fragrâncias e corantes comerciais.</li>
+                    <li><strong>Intermediário:</strong> Experimentação com ceras e pavios mais variados, óleos essenciais, moldes criativos e decorações personalizadas.</li>
+                    <li><strong>Avançado:</strong> Técnicas avançadas de criação, personalização e blends de alta qualidade, controle preciso de ingredientes e finalizações profissionais.</li>
+                </ul>
+                <p style="margin-top: 15px; font-style: italic;">Esses materiais e ingredientes variam conforme seu nível de experiência, permitindo que você cresça na produção de velas conforme seu conhecimento e criatividade aumentam.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showLevel(level) {
+            // Remove active class from all tabs and content
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.level-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to selected tab and content
+            event.target.classList.add('active');
+            document.getElementById(level).classList.add('active');
+            
+            // Update progress for the selected level
+            updateProgress(level);
+        }
+
+        function toggleCheck(checkbox) {
+            checkbox.classList.toggle('checked');
+            const item = checkbox.closest('.checklist-item');
+            item.classList.toggle('checked');
+            
+            // Update progress for current level
+            const currentLevel = getCurrentLevel();
+            updateProgress(currentLevel);
+            
+            // Save state to localStorage
+            saveProgress();
+        }
+
+        function getCurrentLevel() {
+            const activeContent = document.querySelector('.level-content.active');
+            return activeContent.id;
+        }
+
+        function updateProgress(level) {
+            const items = document.querySelectorAll(`[data-level="${level}"]`);
+            const checkedItems = document.querySelectorAll(`[data-level="${level}"] .custom-checkbox.checked`);
+            
+            const percentage = items.length > 0 ? Math.round((checkedItems.length / items.length) * 100) : 0;
+            
+            const progressBar = document.getElementById(`progress-${level}`);
+            const progressText = document.getElementById(`progress-text-${level}`);
+            
+            if (progressBar) {
+                progressBar.style.width = percentage + '%';
+            }
+            if (progressText) {
+                progressText.textContent = `${percentage}% concluído`;
+            }
+        }
+
+        function saveProgress() {
+            const progress = {};
+            
+            ['iniciante', 'intermediario', 'avancado'].forEach(level => {
+                const items = document.querySelectorAll(`[data-level="${level}"]`);
+                progress[level] = [];
+                
+                items.forEach((item, index) => {
+                    const checkbox = item.querySelector('.custom-checkbox');
+                    progress[level][index] = checkbox.classList.contains('checked');
+                });
+            });
+            
+            localStorage.setItem('candleMakingProgress', JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('candleMakingProgress');
+            if (!saved) return;
+            
+            try {
+                const progress = JSON.parse(saved);
+                
+                ['iniciante', 'intermediario', 'avancado'].forEach(level => {
+                    if (progress[level]) {
+                        const items = document.querySelectorAll(`[data-level="${level}"]`);
+                        
+                        items.forEach((item, index) => {
+                            if (progress[level][index]) {
+                                const checkbox = item.querySelector('.custom-checkbox');
+                                checkbox.classList.add('checked');
+                                item.classList.add('checked');
+                            }
+                        });
+                        
+                        updateProgress(level);
+                    }
+                });
+            } catch (e) {
+                console.error('Error loading progress:', e);
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            updateProgress('iniciante'); // Update progress for initially active tab
+        });
+    </script>
+</body>
+</html>
